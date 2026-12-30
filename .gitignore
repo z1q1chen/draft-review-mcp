@@ -13,6 +13,7 @@
 !/tests/browser.mjs
 !/docs/
 !/docs/review.png
+!/docs/comment.png
 !/docs/reference.md
 ._*
 __pycache__/

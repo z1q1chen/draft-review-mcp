@@ -49,6 +49,11 @@ try {
   }
   await drag(0, '最后一班车', 0, '最后一班车')
   assert.equal(await p.locator('.da-quote').innerText(),'最后一班车')
+  if (process.env.SCREENSHOT === '1') {
+    await p.getByLabel('批注意见').fill('把凌晨的空车放在第一句，反差更强。')
+    await p.screenshot({path:'docs/comment.png',clip:{x:388,y:257,width:604,height:446}})
+    await p.getByLabel('批注意见').fill('')
+  }
   await btn('保存批注').click()
   assert.match(await p.getByRole('alert').innerText(), /请写/)
   await save('把凌晨的空车放在第一句，反差更强。')

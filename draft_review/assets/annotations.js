@@ -104,7 +104,7 @@
       if (readSelection()) window.getSelection()?.removeAllRanges()
     }
     if (editable) {
-      let pointerInside = false, touch = false
+      let pointerInside = false, touch = false, fingerDown = false
       function openSelection() {
         if (dialog || pending || document.querySelector('dialog[open]')) return
         const result = readSelection()
@@ -115,7 +115,7 @@
         if (positionFrame) cancelAnimationFrame(positionFrame)
         if (touch) {
           // Touch selection handles may settle after the finger leaves the display.
-          touchTimer = setTimeout(() => {if (!pointerInside) openSelection()}, 360)
+          touchTimer = setTimeout(() => {if (!pointerInside && !fingerDown) openSelection()}, 360)
         } else {
           positionFrame = requestAnimationFrame(openSelection)
         }
@@ -131,10 +131,21 @@
         pointerInside = false
         if (e.type !== 'pointercancel' || touch) settled()
       }
+      // A long press can issue pointercancel before the user's finger is up.
+      listen(document,'touchstart',e => {
+        fingerDown = e.touches.length > 0
+        clearTimeout(touchTimer)
+      },true)
+      function lifted(e) {
+        fingerDown = e.touches.length > 0
+        if (!fingerDown && touch && !dialog && !pointerInside) settled()
+      }
+      listen(document,'touchend',lifted,true)
+      listen(document,'touchcancel',lifted,true)
       listen(document,'pointerup',release,true)
       listen(document,'pointercancel',release,true)
       listen(document,'selectionchange',() => {
-        if (touch && !dialog && !pointerInside && readSelection()) settled()
+        if (touch && !fingerDown && !dialog && !pointerInside && readSelection()) settled()
       })
       listen(document,'keyup',e => {
         if (e.key === 'Shift' && !dialog && !pointerInside) settled()

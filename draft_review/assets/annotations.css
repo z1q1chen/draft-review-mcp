@@ -8,8 +8,7 @@
 .da-line p::selection,.da-line mark::selection {background:#b7dfe4;color:#153e38}
 .da-whole {position:absolute;top:0;right:-9px;min-height:34px;min-width:34px;padding:5px;color:#7e938a;border-radius:9px;user-select:none}
 .da-whole:hover,.da-whole:focus-visible,.da-line:hover .da-whole {background:var(--soft,#e4f1e9);color:var(--green,#075e50)}
-.da-pop {display:inline-flex;align-items:center;gap:7px;position:fixed;z-index:10;line-height:1.35;min-height:40px;font-size:14px;background:var(--green,#075e50);color:white;box-shadow:0 4px 16px #153e3230;white-space:nowrap;padding:8px 14px;border-radius:10px;user-select:none}
-.da-pop:hover {background:#00483f}.da-pop[hidden],.da-tools[hidden],.da-jump[hidden] {display:none}
+.da-tools[hidden],.da-jump[hidden] {display:none}
 .da-mark {cursor:pointer;color:inherit;background:#fff1c8;border-radius:2px;box-shadow:inset 0 -2px #e5c367;scroll-margin:4em 0}
 .da-mark:hover,.da-mark.da-active {background:#ffdf8b;box-shadow:inset 0 -2px #bd821d}
 .da-mark:focus-visible {outline:2px solid var(--green,#075e50);outline-offset:2px}
@@ -52,7 +51,6 @@
   .da-dialog .da-bottom small {display:none}
   .da-whole {min-height:41px;min-width:40px;top:-5px;right:-12px}
   .da-line p,.draft .da-line p.lead {padding-right:30px}
-  .da-pop {top:auto!important;bottom:calc(95px + env(safe-area-inset-bottom));left:50%!important;transform:translateX(-50%);min-height:45px}
   .da-tools {font-size:13px;margin-bottom:14px}
   .da-controls button {min-height:42px;font-size:14px;padding:7px 12px}
   .da-items {overflow:visible;max-height:none}
